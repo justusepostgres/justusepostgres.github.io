@@ -1,0 +1,127 @@
+<section class="dark-band" id="projects" data-reveal>
+  <div class="dark-band-head">
+    <span class="band-eyebrow">Extensions &amp; Tools</span>
+    <h2>Every workload, one system of record.</h2>
+    <p>
+      Rust &amp; <code class="mono">pgrx</code> extensions that keep durable state in ordinary WAL-logged PostgreSQL
+      tables—so replication, PITR, and CloudNativePG work out of the box.
+    </p>
+  </div>
+
+  <div class="dark-cards">
+    <article class="project-card">
+      <div class="project-card-top">
+        <span class="project-avatar">
+          <img src="/brand/pg-lamina-avatar.svg" alt="pg_lamina" width="38" height="38" />
+        </span>
+        <span class="project-badge">PG 17–19</span>
+      </div>
+      <span class="dark-card-tag">01 / COLUMNAR OLAP</span>
+      <h3>pg_lamina</h3>
+      <p>
+        Converts PostgreSQL heap tables into transactional Parquet segments and runs vectorized
+        analytical SQL via Apache DataFusion directly from your PostgreSQL connection.
+      </p>
+      <div class="project-metric">41.17 s ClickBench · 0.422× ClickHouse median</div>
+      <div class="project-links">
+        <a class="card-link card-link-primary" href="/pg_lamina/">Docs &rarr;</a>
+        <a
+          class="card-link card-link-ghost"
+          href="https://github.com/justusepostgres/pg_lamina"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+        </a>
+      </div>
+    </article>
+
+    <article class="project-card">
+      <div class="project-card-top">
+        <span class="project-avatar">
+          <img src="/brand/pg-flaro-avatar.svg" alt="pg_flaro" width="38" height="38" />
+        </span>
+        <span class="project-badge">Experimental</span>
+      </div>
+      <span class="dark-card-tag">02 / IN-MEMORY CACHE</span>
+      <h3>pg_flaro</h3>
+      <p>
+        In-memory RESP2/RESP3 cache with WAL-logged write-behind persistence, Lua 5.1 &amp;
+        Functions, PostgreSQL-backed ACLs, and opt-in Redis Cluster routing.
+      </p>
+      <div class="project-metric">586,618 ops/s · 1.50× Redis 8.2 AOF everysec</div>
+      <div class="project-links">
+        <a class="card-link card-link-primary" href="/pg_flaro/">Docs &rarr;</a>
+        <a
+          class="card-link card-link-ghost"
+          href="https://github.com/justusepostgres/pg_flaro"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+        </a>
+      </div>
+    </article>
+
+    <article class="project-card">
+      <div class="project-card-top">
+        <span class="project-avatar" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F04F47" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 6h16M4 12h12M4 18h16"></path>
+            <circle cx="19" cy="12" r="2" fill="#F04F47" stroke="none"></circle>
+          </svg>
+        </span>
+        <span class="project-badge">MVP</span>
+      </div>
+      <span class="dark-card-tag">03 / EVENT STREAMING</span>
+      <h3>pg_broker</h3>
+      <p>
+        PostgreSQL-backed partitioned event log paired with a stateless Rust TCP gateway
+        supporting a Kafka 0.11-era API subset, classic consumer groups, and transactional offsets.
+      </p>
+      <div class="project-metric">kafka-python &amp; librdkafka · Zero local broker state</div>
+      <div class="project-links">
+        <a
+          class="card-link card-link-primary"
+          href="https://github.com/justusepostgres/pg_broker"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub &rarr;
+        </a>
+        <a
+          class="card-link card-link-ghost"
+          href="https://github.com/justusepostgres/pg_broker/blob/main/docs/compatibility.md"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Compatibility
+        </a>
+      </div>
+    </article>
+  </div>
+
+  <div class="companion-card">
+    <div class="companion-copy">
+      <span class="dark-card-tag">OPEN BENCHMARK SUITE</span>
+      <h3>resp-bench</h3>
+      <p>
+        Engine-neutral, durability-aware open-source benchmark suite and leaderboard comparing
+        Redis, Valkey, Dragonfly, Garnet, and <code class="mono">pg_flaro</code> across ephemeral,
+        durable-async, and durable-sync tracks.
+      </p>
+    </div>
+
+    <div class="project-links">
+      <a class="card-link card-link-primary" href="/resp-bench/">Leaderboard &rarr;</a>
+      <a
+        class="card-link card-link-ghost"
+        href="https://github.com/justusepostgres/resp-bench"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        GitHub
+      </a>
+    </div>
+  </div>
+</section>

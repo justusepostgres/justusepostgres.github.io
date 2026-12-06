@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="title">
+  <title id="title">pg_lamina avatar</title>
+  <rect width="512" height="512" rx="112" fill="#11161F"/>
+  <g transform="translate(64 60) scale(1.5)">
+    <path fill="#FAFAFA" d="M56 56H208L184 92H32Z"/>
+    <path fill="#FAFAFA" opacity="0.54" d="M72 112H224L200 148H48Z"/>
+    <path fill="#F04F47" d="M56 168H208L184 204H32Z"/>
+  </g>
+</svg>

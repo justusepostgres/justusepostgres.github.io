@@ -1,0 +1,57 @@
+<section class="summary-band" id="principles" data-reveal>
+  <div class="summary-top">
+    <h2>Design Principles</h2>
+    <span>Built for PostgreSQL, not beside it</span>
+  </div>
+
+  <div class="principles-grid">
+    <article class="principle-item">
+      <span class="principle-num">01</span>
+      <h3>PostgreSQL as the system of record</h3>
+      <p>
+        Every project stores durable state in ordinary, WAL-logged PostgreSQL tables—no separate
+        storage engine, custom WAL, or unlogged shortcuts.
+      </p>
+    </article>
+
+    <article class="principle-item">
+      <span class="principle-num">02</span>
+      <h3>Standard operations &amp; recovery</h3>
+      <p>
+        Physical streaming replication, point-in-time recovery, <code class="mono">pg_dump</code>/<code class="mono">pg_restore</code>,
+        and CloudNativePG failover work natively without extra clusters to operate.
+      </p>
+    </article>
+
+    <article class="principle-item">
+      <span class="principle-num">03</span>
+      <h3>Familiar SQL &amp; wire protocols</h3>
+      <p>
+        Meet existing clients where they are: vectorized analytical SQL inside PostgreSQL, Redis
+        RESP2/RESP3 over TCP, and Apache Kafka clients.
+      </p>
+    </article>
+
+    <article class="principle-item">
+      <span class="principle-num">04</span>
+      <h3>Measured, honest engineering</h3>
+      <p>
+        Each repository publishes its exact scope, trade-offs, durability semantics, and
+        reproducible benchmark and verification artifacts.
+      </p>
+    </article>
+  </div>
+
+  <div class="install-divider" id="benchmarks">
+    <div class="bench-strip-label">
+      <strong>Reproducible Benchmarks &amp; Leaderboards</strong>
+      <span>Every workload measured with explicit durability contracts and published caveats.</span>
+    </div>
+
+    <div class="install-actions">
+      <a class="pill-btn pill-coral" href="/resp-bench/">resp-bench</a>
+      <a class="pill-btn pill-outline" href="/pg_lamina/docs/benchmarks/">pg_lamina ClickBench</a>
+      <a class="pill-btn pill-outline" href="/pg_flaro/docs/benchmarks/">pg_flaro Benchmarks</a>
+    </div>
+  </div>
+</section>

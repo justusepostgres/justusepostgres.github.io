@@ -1,0 +1,78 @@
+---
+const snippets = [
+  {
+    id: 'lamina',
+    label: 'pg_lamina · OLAP',
+    code: `-- Convert a PostgreSQL heap table into transactional Parquet segments
+CREATE EXTENSION pg_lamina;
+
+SELECT lamina.convert_table_sorted('public.events_source', 'events', ARRAY['occurred_at', 'event_id']);
+
+-- Run vectorized analytical SQL via Apache DataFusion from your PG connection
+SELECT * FROM lamina.query($$
+    SELECT region, COUNT(*) AS events, SUM(amount) AS total
+    FROM events GROUP BY region ORDER BY total DESC
+$$);`,
+  },
+  {
+    id: 'flaro',
+    label: 'pg_flaro · Cache',
+    code: `-- Enable in-memory RESP2/RESP3 cache backed by WAL-logged PostgreSQL tables
+CREATE EXTENSION pg_flaro;
+
+$ redis-cli -h 127.0.0.1 -p 6380
+> SET session:42 "Ada" PX 60000
+OK
+> ZADD leaderboard 980 "player:1" 1120 "player:2"
+(integer) 2
+> PGFLARO.STATS
+{"accepted_sequence":2,"committed_sequence":2,"pending_bytes":0}`,
+  },
+  {
+    id: 'broker',
+    label: 'pg_broker · Events',
+    code: `-- Partitioned event log in WAL-logged tables + stateless Kafka TCP gateway
+CREATE EXTENSION pg_broker;
+
+# Standard Kafka clients connect to the gateway with zero local broker state
+producer = KafkaProducer(bootstrap_servers="127.0.0.1:9092")
+producer.send("orders", key=b"ord-42", value=b'{"total":149.00}')
+
+consumer = KafkaConsumer("orders", group_id="billing", bootstrap_servers="127.0.0.1:9092")`,
+  },
+];
+---
+
+<div class="sql-window">
+  <div class="sql-window-bar">
+    <div class="win-dots" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <div class="win-tabs" role="tablist" aria-label="PostgreSQL workload examples">
+      {snippets.map((item, idx) => (
+        <button
+          type="button"
+          role="tab"
+          class="win-tab"
+          data-term-tab={item.id}
+          aria-selected={idx === 0 ? 'true' : 'false'}
+        >
+          {item.label}
+        </button>
+      ))}
+    </div>
+
+    <button type="button" class="win-copy" id="hero-copy-btn" aria-label="Copy snippet">
+      Copy
+    </button>
+  </div>
+
+  <div class="sql-window-body">
+    {snippets.map((item, idx) => (
+      <pre class:list={['sql-panel', { active: idx === 0 }]} data-term-panel={item.id}><code>{item.code}</code></pre>
+    ))}
+  </div>
+</div>
