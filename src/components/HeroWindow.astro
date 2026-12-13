@@ -3,42 +3,44 @@ const snippets = [
   {
     id: 'lamina',
     label: 'pg_lamina · OLAP',
-    code: `-- Convert a PostgreSQL heap table into transactional Parquet segments
+    code: `-- As a PostgreSQL superuser, use the absolute server-side path
+-- to the repository fixture tests/fixtures/events.parquet.
 CREATE EXTENSION pg_lamina;
 
-SELECT lamina.convert_table_sorted('public.events_source', 'events', ARRAY['occurred_at', 'event_id']);
+SELECT lamina.ingest_parquet('/data/events.parquet', 'events');
 
--- Run vectorized analytical SQL via Apache DataFusion from your PG connection
+-- Run vectorized analytical SQL with the native SIMD engine from your PG connection
 SELECT * FROM lamina.query($$
-    SELECT region, COUNT(*) AS events, SUM(amount) AS total
-    FROM events GROUP BY region ORDER BY total DESC
+    SELECT phrase, COUNT(*) AS c FROM events
+    WHERE phrase <> '' GROUP BY phrase ORDER BY c DESC LIMIT 2
 $$);`,
   },
   {
     id: 'flaro',
     label: 'pg_flaro · Cache',
-    code: `-- Enable in-memory RESP2/RESP3 cache backed by WAL-logged PostgreSQL tables
-CREATE EXTENSION pg_flaro;
+    code: `# After preloading pg_flaro and restarting PostgreSQL:
+$ psql -d postgres -c "CREATE EXTENSION IF NOT EXISTS pg_flaro"
 
 $ redis-cli -h 127.0.0.1 -p 6380
 > SET session:42 "Ada" PX 60000
 OK
 > ZADD leaderboard 980 "player:1" 1120 "player:2"
 (integer) 2
-> PGFLARO.STATS
-{"accepted_sequence":2,"committed_sequence":2,"pending_bytes":0}`,
+> GET session:42
+"Ada"`,
   },
   {
     id: 'broker',
     label: 'pg_broker · Events',
-    code: `-- Partitioned event log in WAL-logged tables + stateless Kafka TCP gateway
-CREATE EXTENSION pg_broker;
-
-# Standard Kafka clients connect to the gateway with zero local broker state
-producer = KafkaProducer(bootstrap_servers="127.0.0.1:9092")
-producer.send("orders", key=b"ord-42", value=b'{"total":149.00}')
-
-consumer = KafkaConsumer("orders", group_id="billing", bootstrap_servers="127.0.0.1:9092")`,
+    code: `-- In PostgreSQL 17 with pg_broker 0.2.0 installed, publish to
+-- an existing topic in the same transaction as application writes.
+BEGIN;
+SELECT public.broker_publish(
+    topic => 'orders',
+    key   => 'ord-42'::bytea,
+    value => '{"total":149.00}'::bytea
+);
+COMMIT;`,
   },
 ];
 ---

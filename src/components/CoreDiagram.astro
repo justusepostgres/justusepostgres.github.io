@@ -1,0 +1,37 @@
+---
+const pins = Array.from({length: 18}, (_,i) => i * 7);
+const traces = Array.from({length: 9}, (_,i) => {
+  const y = 211+i*6;
+  return `M${250-i*5} ${y} l-48 -24 h-32 l-65 -32 h-70`;
+});
+---
+<figure class="core-diagram" aria-label="Illustration of a PostgreSQL core with connections for analytics, cache and streams">
+<svg viewBox="0 0 650 405" fill="none" aria-hidden="true">
+<defs>
+  <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#8b8379" opacity=".42"/></pattern>
+  <radialGradient id="fade"><stop offset=".35" stop-color="white"/><stop offset="1" stop-color="black"/></radialGradient>
+  <mask id="field"><ellipse cx="325" cy="200" rx="330" ry="210" fill="url(#fade)"/></mask>
+  <linearGradient id="metal"><stop stop-color="#322318"/><stop offset=".17" stop-color="#c5642d"/><stop offset=".35" stop-color="#733517"/><stop offset=".68" stop-color="#3b2418"/><stop offset="1" stop-color="#1c1915"/></linearGradient>
+  <linearGradient id="top" x2=".85" y2="1"><stop stop-color="#66432a"/><stop offset="1" stop-color="#30241d"/></linearGradient>
+  <filter id="glow" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="4"/></filter>
+  <g id="bus">{traces.map((d,i)=><path d={d} stroke={i%3===0?'#b56438':'#574232'} stroke-width={i%3===0?1.4:.8}/>)}<path class="packet" d={traces[3]} stroke="#ff9e5f" stroke-width="2"/></g>
+</defs>
+<rect width="650" height="405" fill="url(#dots)" mask="url(#field)"/>
+<g opacity=".86"><use href="#bus"/><use href="#bus" transform="translate(650 0) scale(-1 1)"/><use href="#bus" transform="translate(0 487) scale(1 -1)"/><use href="#bus" transform="translate(650 487) scale(-1 -1)"/></g>
+<g transform="translate(325 250)"><path d="M-154 0 0 -79 154 0 0 80Z" fill="#171713" stroke="#6e4934"/>
+{pins.map(p=><g stroke="#946846" stroke-width="2"><path d={`M${-144+p} ${1+p/2} l-9 5`}/><path d={`M${144-p} ${1+p/2} l9 5`}/></g>)}
+{[0,-8,-17].map((y,i)=><g transform={`translate(0 ${y})`}><path d="M-137 -2 0 68 137 -2V5L0 76 -137 6Z" fill={i===1?'#ae562b':'#292720'} stroke="#65503e"/><path d="M-137 -2 0 -72 137 -2 0 68Z" fill="#282720" stroke="#83705a"/></g>)}
+<path d="M-122 -19 0 -82 122 -19 0 44Z" stroke="#514c3d"/></g>
+{[194,166,138].map((y,i)=><g transform={`translate(325 ${y})`}>
+  <path d="M-81 0a81 37 0 0 1 162 0v20a81 37 0 0 1 -162 0Z" fill="url(#metal)" stroke="#aa653c"/>
+  <ellipse rx="81" ry="37" fill="url(#top)" stroke="#ff9b60" stroke-width="1.6"/>
+  <path d="M-80 17a80 37 0 0 0 160 0" stroke="#ff7832" stroke-width="5" filter="url(#glow)"/>
+  <path d="M-80 17a80 37 0 0 0 160 0" stroke="#ff9d57" stroke-width="2"/>
+  {i===2 && <><ellipse rx="68" ry="29" stroke="#a7714a" stroke-dasharray="2 3"/><g transform="translate(0 2) matrix(.8 .39 -.79 .4 0 0)" stroke="#ffb67e" stroke-width="4" stroke-linejoin="round"><path d="M-29 -15l19 -8 33 13 -19 9Z M-29 -4l33 14 19 -9 M-29 7l33 14 19 -9"/></g></>}
+</g>)}
+<g class="callouts" stroke="#86715b" stroke-width=".9"><path d="M257 131h-41l-30 -28h-56"/><path d="M401 164h39l28 -27h61"/><path d="M360 276h62l30 30h73"/></g>
+<g fill="#ff965f"><circle cx="257" cy="131" r="3"/><circle cx="401" cy="164" r="3"/><circle cx="360" cy="276" r="3"/></g>
+<g class="diagram-label"><text x="129" y="94">ANALYTICS</text><text x="470" y="128">CACHE</text><text x="453" y="297">STREAMS</text></g>
+</svg>
+<figcaption><span class="signal"></span> POSTGRESQL CORE</figcaption>
+</figure>

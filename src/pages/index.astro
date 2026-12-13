@@ -2,8 +2,9 @@
 import '../styles/landing.css';
 import LandingNav from '../components/LandingNav.astro';
 import HeroWindow from '../components/HeroWindow.astro';
-import ProjectsShowcase from '../components/ProjectsShowcase.astro';
-import PrinciplesBand from '../components/PrinciplesBand.astro';
+import ProjectCatalog from '../components/ProjectCatalog.astro';
+import CoreDiagram from '../components/CoreDiagram.astro';
+
 import LandingFooter from '../components/LandingFooter.astro';
 
 const siteUrl = Astro.site ? Astro.site.toString().replace(/\/+$/, '') : 'https://justusepostgres.github.io';
@@ -11,7 +12,7 @@ const canonicalUrl = `${siteUrl}/`;
 ---
 
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -48,10 +49,10 @@ const canonicalUrl = `${siteUrl}/`;
       (() => {
         try {
           const saved = localStorage.getItem('starlight-theme');
-          const theme = saved === 'dark' || saved === 'light' ? saved : 'light';
+          const theme = saved === 'dark' || saved === 'light' ? saved : 'dark';
           document.documentElement.dataset.theme = theme;
         } catch {
-          document.documentElement.dataset.theme = 'light';
+          document.documentElement.dataset.theme = 'dark';
         }
       })();
     </script>
@@ -60,56 +61,23 @@ const canonicalUrl = `${siteUrl}/`;
   <body>
     <LandingNav />
 
-    <main class="wrap bands">
-      <!-- Section 1: Clean, Centered First-Fold Hero -->
-      <section class="hero-band">
-        <div class="hero-eyebrow">
-          <img
-            src="/brand/justusepostgres-avatar.svg"
-            alt=""
-            width="22"
-            height="22"
-          />
-          <span>justusepostgres</span>
+    <main>
+      <section class="hero shell">
+        <div class="hero-copy">
+          <small class="eyebrow hero-kicker"><i></i> OPEN SOURCE · POSTGRESQL</small>
+          <h1>One database.<br/><em>Fewer moving<br class="narrow-break"/> parts.</em></h1>
+          <p>Analytics, caching, and event streaming built around PostgreSQL. Explore the open-source extensions and the systems behind them.</p>
+          <div class="actions"><a class="primary-btn" href="#projects"><svg viewBox="0 0 16 16" width="16" fill="none" stroke="currentColor"><rect x="1" y="1" width="5" height="5"/><rect x="10" y="1" width="5" height="5"/><rect x="1" y="10" width="5" height="5"/><rect x="10" y="10" width="5" height="5"/></svg>Explore projects</a><a class="text-btn" href="#examples">&lt;/&gt; <span>View examples</span></a></div>
         </div>
-
-        <h1 class="hero-title">One database, fewer moving parts.</h1>
-
-        <p class="hero-sub">
-          Rust and <code class="mono">pgrx</code> extensions that bring columnar analytics, in-memory caching, and event streaming directly into PostgreSQL.
-        </p>
-
-        <div class="hero-actions">
-          <a class="pill-btn pill-coral" href="#projects">Explore Projects</a>
-          <a
-            class="pill-btn pill-tint"
-            href="https://github.com/justusepostgres"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub Organization
-          </a>
-        </div>
-
-        <p class="hero-caption">PostgreSQL 17 · 18 · 19 · WAL-Logged Tables · Rust + pgrx</p>
-
-        <HeroWindow />
+        <CoreDiagram/>
       </section>
-
-      <!-- Section 2: High-Contrast Obsidian Dark Band -->
-      <ProjectsShowcase />
-
-      <!-- Section 3: Design Principles & Benchmarks -->
-      <PrinciplesBand />
-
-      <!-- Section 4: Soft-Tinted Rounded Footer -->
-      <LandingFooter />
-    </main>
-
+      <div class="specs shell"><span><b>03</b> Extensions</span><span><b>Rust</b> + pgrx</span><span><b>PG</b> 17–19 for analytics and cache · 17 for streaming</span></div>
+      <ProjectCatalog/>
+      <section class="examples shell" id="examples"><small class="eyebrow"><i></i> QUICK START</small><h2>Inside the extensions<span>.</span></h2><HeroWindow/></section>
+      <section class="shell principles" id="principles"><h2>Design principles<span>.</span></h2><div><p><strong>Familiar clients</strong>Use SQL, RESP, or Kafka clients to reach each workload.</p><p><strong>Visible trade-offs</strong>Read each project’s compatibility contract and durability guarantees.</p><p id="benchmarks"><strong>Reproducible benchmarks</strong><a href="https://justusepostgres.github.io/pg_lamina/docs/benchmarks/">ClickBench ↗</a></p></div></section>
+    </main><LandingFooter/>
     <script is:inline>
       (() => {
-        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
         // 1. Light/Dark theme toggle synced with Starlight across justusepostgres.github.io
         const themeBtn = document.getElementById('theme-toggle');
         if (themeBtn) {
@@ -152,24 +120,6 @@ const canonicalUrl = `${siteUrl}/`;
           });
         }
 
-        // 3. Scroll reveal
-        const revealEls = document.querySelectorAll('[data-reveal]');
-        if (reducedMotion || !('IntersectionObserver' in window)) {
-          revealEls.forEach((el) => el.classList.add('revealed'));
-        } else {
-          const observer = new IntersectionObserver(
-            (entries) => {
-              entries.forEach((entry) => {
-                if (!entry.isIntersecting) return;
-                entry.target.classList.add('revealed');
-                observer.unobserve(entry.target);
-              });
-            },
-            { threshold: 0.14 }
-          );
-
-          revealEls.forEach((el) => observer.observe(el));
-        }
       })();
     </script>
   </body>

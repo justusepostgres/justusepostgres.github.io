@@ -1,0 +1,31 @@
+---
+const projects = [
+  {name:'pg_lamina', type:'Columnar analytics', icon:'▥', color:'#fe9459', desc:'Run analytical SQL on compressed columnar data with a native Rust SIMD engine inside PostgreSQL.', nodes:['SQL client','SIMD engine','Format v2'], flow:['Submit a query with lamina.query().','The native engine prunes granules and scans the required columns.','Format v2 column segments supply the data for aggregation.']},
+  {name:'pg_flaro', type:'In-memory cache', icon:'ϟ', color:'#b9c989', desc:'Serve RESP2/RESP3 from memory. Persist ordinary cache writes asynchronously or map PostgreSQL rows to cache keys.', nodes:['RESP client','Memory store','WAL tables'], flow:['A Redis client sends a SET command over TCP.','The event loop updates memory and queues the mutation.','The persistence thread commits a batch to WAL-logged tables.']},
+  {name:'pg_broker', type:'Event streaming', icon:'⌘', color:'#a8adf1', desc:'Stream partitioned events through a Kafka-compatible gateway, or publish from SQL in the same transaction as a domain write.', nodes:['Producer','TCP gateway','Event log'], flow:['A Kafka producer sends a record batch.','The stateless gateway requests an append for the partition.','With acks=all, the gateway replies after PostgreSQL commits the batch and its offsets.']},
+];
+---
+<section class="catalog shell" id="projects">
+  <div class="section-intro"><div><small class="eyebrow"><i></i> PROJECT DIRECTORY</small><h2>Explore the projects<span>.</span></h2></div>
+  </div>
+  <div class="cards">{projects.map(p=><article style={`--accent:${p.color}`}>
+    <header><span class="project-icon" aria-hidden="true">{p.icon}</span><span class="type">{p.type}</span></header><h3>{p.name}</h3><p>{p.desc}</p>
+    <div class="schematic"><div class="scheme-head"><span>ARCHITECTURE</span><button class="trace" aria-label={`Trace ${p.name} architecture`}>▷ Trace flow</button></div>
+    <ol>{p.nodes.map((n,j)=><li data-explain={p.flow[j]}><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">{j===0?<><rect x="3" y="5" width="26" height="20" rx="3"/><path d="m8 11 4 4-4 4m7 0h7"/></>:j===1?<><rect x="7" y="7" width="18" height="18" rx="3"/><rect x="11" y="11" width="10" height="10" rx="1"/><path d="M11 3v4m5-4v4m5-4v4m-10 18v4m5-4v4m5-4v4M3 11h4m-4 5h4m-4 5h4m18-10h4m-4 5h4m-4 5h4"/></>:<><ellipse cx="16" cy="8" rx="11" ry="5"/><path d="M5 8v15c0 7 22 7 22 0V8M5 15c0 7 22 7 22 0"/></>}</svg><span>{n}</span></li>)}</ol><p class="explanation" aria-live="polite"></p></div>
+    <footer><a href={`https://justusepostgres.github.io/${p.name}/`}>Documentation</a><a href={`https://github.com/justusepostgres/${p.name}`}>Source code ↗</a></footer>
+  </article>)}</div>
+</section>
+<script>
+  document.querySelectorAll<HTMLElement>('.schematic').forEach(diagram=>{
+    const nodes=Array.from(diagram.querySelectorAll('li'));
+    const button=diagram.querySelector<HTMLButtonElement>('.trace')!;
+    const output=diagram.querySelector<HTMLElement>('.explanation')!;
+    let step=-1;
+    button.onclick=()=>{
+      step=(step+1)%(nodes.length+1);
+      nodes.forEach((node,i)=>node.classList.toggle('selected',i===step));
+      output.textContent=nodes[step]?.dataset.explain || '';
+      button.textContent=['Next step ›','Next step ›','Reset trace','▷ Trace flow'][step];
+    };
+  });
+</script>
