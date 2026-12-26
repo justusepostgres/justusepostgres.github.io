@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>justusepostgres: one database, fewer moving parts</title>
+<meta name="description" content="Open-source extensions that add columnar analytics, a Redis-compatible cache and a Kafka-compatible event log to PostgreSQL.">
+<link rel="canonical" href="{{site}}/">
+<meta name="theme-color" content="#f7f2ec">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{site}}/">
+<meta property="og:title" content="justusepostgres: one database, fewer moving parts">
+<meta property="og:description" content="Open-source extensions that add columnar analytics, a Redis-compatible cache and a Kafka-compatible event log to PostgreSQL.">
+<meta name="twitter:card" content="summary">
+<script>{{head.js}}</script>
+<link rel="expect" href="#pin1" blocking="render">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>{{first.css}}</style>
+<script>{{fonts.js}}</script>
+</head>
+<body>
+<a class="skip" href="#projects">Skip to the projects</a>
+<nav aria-label="Page"><a href="#projects">Projects</a><a href="#start">Start</a><a href="#speed">Speed</a><a href="#know">Limits</a><button id="lamp" type="button" aria-label="Switch theme"><script>{{lamp.js}}</script></button></nav>
+
+<main>
+<section id="stage" aria-label="What justusepostgres is">
+<h1 data-ink aria-label="justusepostgres"><span>justuse</span><span>postgres</span></h1>
+<div id="pin">
+  <canvas id="glass" aria-hidden="true"></canvas>
+  <header class="beat hero on">
+    <img class="pic" data-n="0" src="img/0.webp" alt="A database drum of three tiers, cut like a gem from cobalt glass" width="1000" height="860" loading="lazy">
+    <div class="say">
+      <p class="sub">One database, fewer moving parts.</p>
+      <p class="lede">Open-source extensions that add columnar analytics, a Redis-compatible cache and a Kafka-compatible event log to PostgreSQL.</p>
+      <p class="do"><a class="main" href="#projects">See the projects</a><a href="https://github.com/justusepostgres">GitHub</a></p>
+      <p class="note"><span>Rust and pgrx. </span>PostgreSQL 17–19; pg_broker needs 17.</p>
+      <p class="hint">Drag to turn it. Scroll to open it. <span aria-hidden="true">↓</span></p>
+    </div>
+  </header>
+  <script>{{first.js}}</script><i id="pin1" hidden></i>
+  <style>{{rest.css}}</style>
+  <div class="labels" aria-hidden="true"><i class="lamina"></i><i></i><i class="flaro"></i><span class="lamina">pg_lamina</span><span>PostgreSQL</span><span class="flaro">pg_flaro</span><span class="broker">pg_broker</span></div>
+
+  <div class="beat">
+    <img class="pic" data-n="1" src="img/1.webp" alt="The drum parted in three around a stack of pages; between the pieces stand red sheets, amber cubes and green rails" width="1000" height="860" loading="lazy">
+    <div class="say"><h2>Inside, it is still PostgreSQL.</h2>
+    <p>Analytics, caching and event streaming usually mean three more systems next to the database. Here each is an extension, and what has to last is kept in PostgreSQL’s own data directory.</p></div>
+  </div>
+
+  <div class="beat lamina">
+    <img class="pic" data-n="2" src="img/2.webp" alt="Red glass sheets of different widths, one per column; a few pieces are solid, the rest nearly clear" width="1000" height="860" loading="lazy">
+    <div class="say"><h2><em>pg_lamina</em> reads only the columns a query names.</h2>
+    <p>Tables are stored as compressed columns, in granules of 8,192 rows. Granules that cannot match the filter stay shut.</p>
+    <p class="fig"><b>11.03 s</b>for all 43 ClickBench queries over 100 million rows. Hot run, v0.4.0, 16 vCPU.</p>
+    <p class="go"><a href="https://justusepostgres.github.io/pg_lamina/">Open pg_lamina</a><a href="https://github.com/justusepostgres/pg_lamina">Source</a></p></div>
+  </div>
+
+  <div class="beat flaro">
+    <img class="pic" data-n="3" src="img/3.webp" alt="A lattice of amber cubes over a stack of blue pages; a few flat pieces are on their way down" width="1000" height="860" loading="lazy">
+    <div class="say"><h2><em>pg_flaro</em> answers from memory.</h2>
+    <p>Redis clients connect over RESP2 or RESP3. A write changes memory first; a separate thread then commits batches to WAL-logged tables.</p>
+    <p class="fig"><b>586,618</b>operations a second, half of them writes. Redis 8.2.11, saving every second: 390,423.</p>
+    <p class="go"><a href="https://justusepostgres.github.io/pg_flaro/">Open pg_flaro</a><a href="https://github.com/justusepostgres/pg_flaro">Source</a></p></div>
+  </div>
+
+  <div class="beat broker">
+    <img class="pic" data-n="4" src="img/4.webp" alt="Four green glass rails of different lengths, carrying blocks in order, next to a stack of blue pages" width="1000" height="860" loading="lazy">
+    <div class="say"><h2><em>pg_broker</em> keeps the log in tables.</h2>
+    <p>Kafka clients talk to a stateless gateway. Partitions, offsets and consumer groups are rows in PostgreSQL, and <code>acks=all</code> is answered after the commit.</p>
+    <p class="fig"><b>16 ms</b>end to end at the 99th percentile, at 10,000 messages a second. Kafka 3.6.1: 10 ms.</p>
+    <p class="go"><a href="https://justusepostgres.github.io/pg_broker/">Open pg_broker</a><a href="https://github.com/justusepostgres/pg_broker">Source</a></p></div>
+  </div>
+
+  <div class="beat bench">
+    <img class="pic" data-n="5" src="img/5.webp" alt="The drum closed again, standing on three indigo plates, from nearly clear to solid" width="1000" height="860" loading="lazy">
+    <div class="say"><h2><em>resp-bench</em> compares like with like.</h2>
+    <p>A cache that saves nothing is faster than one that saves every write. So this benchmark for RESP databases has three tracks: <code>ephemeral</code>, <code>durable-async</code> and <code>durable-sync</code>. Durable runs count only if the data is still there after a restart.</p>
+    <p class="go"><a href="https://justusepostgres.github.io/resp-bench/">Open the leaderboard</a><a href="https://github.com/justusepostgres/resp-bench">Source</a></p></div>
+  </div>
+</div>
+</section>
+
+<section id="projects" class="wrap">
+  <h2>The projects</h2>
+  <ol class="list">
+    <li class="lamina"><div><h3>pg_lamina</h3><p class="kind">Columnar analytics<br>PostgreSQL 17, 18, 19. MIT.</p><p class="go"><a href="https://justusepostgres.github.io/pg_lamina/">Website</a><a href="https://justusepostgres.github.io/pg_lamina/docs/overview/">Docs</a><a href="https://github.com/justusepostgres/pg_lamina">Source</a></p></div>
+    <div><p class="what">Run analytical SQL on compressed columnar data with a native Rust SIMD engine inside PostgreSQL.</p>
+    <ol class="flow"><li><b>SQL client</b>Submit a query with <code>lamina.query()</code>.</li><li><b>SIMD engine</b>It prunes granules and scans the required columns.</li><li><b>Columnar parts</b>Only chunks of the columns in the query are read.</li></ol></div></li>
+    <li class="flaro"><div><h3>pg_flaro</h3><p class="kind">In-memory cache<br>PostgreSQL 17, 18, 19. RESP2 and RESP3.</p><p class="go"><a href="https://justusepostgres.github.io/pg_flaro/">Website</a><a href="https://justusepostgres.github.io/pg_flaro/docs/overview/">Docs</a><a href="https://github.com/justusepostgres/pg_flaro">Source</a></p></div>
+    <div><p class="what">Serve RESP from memory. Persist ordinary cache writes asynchronously, or map PostgreSQL rows to cache keys.</p>
+    <ol class="flow"><li><b>RESP client</b>A Redis client sends a <code>SET</code> over TCP.</li><li><b>Memory store</b>The event loop updates memory and queues the change.</li><li><b>WAL tables</b>The persistence thread commits a batch to WAL-logged tables.</li></ol></div></li>
+    <li class="broker"><div><h3>pg_broker</h3><p class="kind">Event streaming<br>PostgreSQL 17. Kafka 0.11 subset. Apache 2.0.</p><p class="go"><a href="https://justusepostgres.github.io/pg_broker/">Website</a><a href="https://justusepostgres.github.io/pg_broker/docs/overview/">Docs</a><a href="https://github.com/justusepostgres/pg_broker">Source</a></p></div>
+    <div><p class="what">Stream partitioned events through a Kafka-compatible gateway, or publish from SQL in the same transaction as your own write.</p>
+    <ol class="flow"><li><b>Producer</b>A Kafka producer sends a record batch.</li><li><b>TCP gateway</b>The stateless gateway requests an append for the partition.</li><li><b>Event log</b>With <code>acks=all</code>, it replies after PostgreSQL commits the batch and its offsets.</li></ol></div></li>
+    <li class="bench"><div><h3>resp-bench</h3><p class="kind">Benchmark suite and leaderboard<br>Python 3.11 or later. Apache 2.0.</p><p class="go"><a href="https://justusepostgres.github.io/resp-bench/">Leaderboard</a><a href="https://github.com/justusepostgres/resp-bench">Source</a></p></div>
+    <div><p class="what">Compare Redis, Valkey, Dragonfly, Garnet and pg_flaro, one engine at a time, in pinned containers.</p>
+    <ol class="flow"><li><b>ephemeral</b>Memory only. All persistence is off.</li><li><b>durable-async</b>Saved in the background, with about one second at risk.</li><li><b>durable-sync</b>Every write is committed before the reply.</li></ol></div></li>
+  </ol>
+</section>
+
+<section id="start" class="wrap">
+  <h2>What using them looks like</h2>
+  <ol class="three">
+    <li class="lamina"><div class="head"><h3>Load Parquet, ask in SQL</h3><button class="copy" type="button" data-of="c1" aria-label="Copy the pg_lamina example">Copy</button></div>
+    <div class="code"><pre tabindex="0"><code id="c1">CREATE EXTENSION pg_lamina;
+
+SELECT lamina.ingest_parquet('/data/events.parquet', 'events');
+
+SELECT * FROM lamina.query($$
+    SELECT phrase, COUNT(*) AS c FROM events
+    WHERE phrase &lt;&gt; '' GROUP BY phrase ORDER BY c DESC LIMIT 2
+$$);</code></pre></div><p>As a superuser. The path is on the server; the repository has a sample in <code>tests/fixtures/events.parquet</code>.</p></li>
+    <li class="flaro"><div class="head"><h3>Point redis-cli at it</h3><button class="copy" type="button" data-of="c2" aria-label="Copy the pg_flaro example">Copy</button></div>
+    <div class="code"><pre tabindex="0"><code id="c2">$ psql -d postgres \
+    -c "CREATE EXTENSION IF NOT EXISTS pg_flaro"
+
+$ redis-cli -h 127.0.0.1 -p 6380
+&gt; SET session:42 "Ada" PX 60000
+OK
+&gt; GET session:42
+"Ada"</code></pre></div><p>After adding pg_flaro to <code>shared_preload_libraries</code> and restarting PostgreSQL.</p></li>
+    <li class="broker"><div class="head"><h3>Publish in a transaction</h3><button class="copy" type="button" data-of="c3" aria-label="Copy the pg_broker example">Copy</button></div>
+    <div class="code"><pre tabindex="0"><code id="c3">BEGIN;
+SELECT public.broker_publish(
+    topic =&gt; 'orders',
+    key   =&gt; 'ord-42'::bytea,
+    value =&gt; '{"total":149.00}'::bytea
+);
+COMMIT;</code></pre></div><p>With pg_broker 0.2.0 and a topic that exists. Your own writes can go in the same transaction.</p></li>
+  </ol>
+</section>
+
+<section id="speed" class="wrap">
+  <h2>Measured, including where it loses</h2>
+  <p class="intro">Each project publishes its method and raw results. The bars start at zero.</p>
+  <div class="races">
+    <figure class="race lamina"><figcaption><h3>43 queries, 100 million rows</h3><p>ClickBench, hot run, default settings, on a <code>c6a.4xlarge</code>. Seconds; shorter is better.</p><p class="go"><a href="https://justusepostgres.github.io/pg_lamina/docs/benchmarks/">pg_lamina benchmarks</a></p></figcaption>
+    <div class="bars"><div><span>ClickHouse</span><span>9.22 s</span><i style="--v:37.1"></i></div><div class="own"><span>pg_lamina v0.4.0</span><span>11.03 s</span><i style="--v:44.3"></i></div><div><span>pg_clickhouse</span><span>15.20 s</span><i style="--v:61.1"></i></div><div><span>DuckDB</span><span>24.88 s</span><i style="--v:100"></i></div></div></figure>
+    <figure class="race flaro"><figcaption><h3>Operations a second</h3><p>Half reads, half writes, 1 million keys of 32 bytes, on 4 ARM cores. Both save in the background. Longer is better.</p><p class="go"><a href="https://justusepostgres.github.io/pg_flaro/docs/benchmarks/">pg_flaro benchmarks</a><a href="https://justusepostgres.github.io/resp-bench/">resp-bench</a></p></figcaption>
+    <div class="bars"><div class="own"><span>pg_flaro, WAL journal</span><span>586,618</span><i style="--v:100"></i></div><div><span>Redis 8.2.11, AOF everysec</span><span>390,423</span><i style="--v:66.6"></i></div><small>pg_flaro used 3.04 cores, Redis 1.87, load generator included. At the 99.9th percentile Redis was quicker: 12.8 ms against 13.4 ms.</small></div></figure>
+    <figure class="race broker"><figcaption><h3>End to end, 99th percentile</h3><p>10,000 messages a second of 1 KiB, <code>acks=all</code>, one copy of the data, on 4 ARM cores. Milliseconds; shorter is better.</p><p class="go"><a href="https://justusepostgres.github.io/pg_broker/docs/benchmarks/">pg_broker benchmarks</a></p></figcaption>
+    <div class="bars"><div><span>Apache Kafka 3.6.1</span><span>10 ms</span><i style="--v:62.5"></i></div><div class="own"><span>pg_broker 0.1.5</span><span>16 ms</span><i style="--v:100"></i></div></div></figure>
+  </div>
+</section>
+
+<section id="know" class="wrap">
+  <h2>Know this before you start</h2>
+  <dl class="limits">
+    <div class="lamina"><dt>pg_lamina</dt><dd>Column files are not written to the WAL, so streaming replicas do not receive them. <code>lamina.query</code> takes one <code>SELECT</code> over one table, without joins.</dd></div>
+    <div class="flaro"><dt>pg_flaro</dt><dd>An ordinary write is answered from memory before it is committed. A crash can lose what was still in the queue.</dd></div>
+    <div class="broker"><dt>pg_broker</dt><dd>It covers a subset of Kafka 0.11, tested with kafka-python and librdkafka. Delivery is at least once, so consumers must accept repeats.</dd></div>
+    <div class="bench"><dt>resp-bench</dt><dd>The repository has two published results so far, Redis and pg_flaro on the <code>durable-async</code> track. More can be sent as pull requests.</dd></div>
+  </dl>
+</section>
+</main>
+<footer class="wrap">
+  <p class="end">One database, fewer moving parts.</p>
+  <ul><li><a href="https://justusepostgres.github.io/pg_lamina/">pg_lamina</a></li><li><a href="https://justusepostgres.github.io/pg_flaro/">pg_flaro</a></li><li><a href="https://justusepostgres.github.io/pg_broker/">pg_broker</a></li><li><a href="https://justusepostgres.github.io/resp-bench/">resp-bench</a></li><li><a href="https://github.com/justusepostgres">GitHub</a></li></ul>
+</footer>
+<script>{{more.js}}</script>
+</body>
+</html>
